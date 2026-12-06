@@ -5,6 +5,10 @@ M.defaults = {
 	templates_path = "~/repos/notes/sys/templates",
 	dailies_path = "~/repos/notes/personal/dailies/2025",
 	weekly_path = "~/repos/notes/personal/weekly",
+	-- Weekly note file name (without .md) and the {{week_id}} template variable.
+	-- {{year}} is the ISO year, {{week}} the zero-padded ISO week number.
+	weekly_filename = "W{{week}}-{{year}}-Weekly-Review",
+	weekly_id = "W{{week}}-{{year}}",
 	notes_subdir = "notes",
 	default_template = nil, -- Optional default template for new notes
 	-- "none": use title slug only; "timestamp": prepend unix timestamp (legacy)

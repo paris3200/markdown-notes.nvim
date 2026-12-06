@@ -285,6 +285,12 @@ Custom Configuration Options~
       templates_path = "~/notes/templates",
       dailies_path = "~/notes/daily",
       weekly_path = "~/notes/weekly",
+      -- Weekly note file name (no .md) and {{week_id}}: {{year}} is the ISO
+      -- year, {{week}} the zero-padded ISO week. Weekly templates also get
+      -- {{week_file}}, {{prev_week_file}}, {{next_week_file}},
+      -- {{prev_week_title}} and {{next_week_title}}.
+      weekly_filename = "W{{week}}-{{year}}-Weekly-Review",
+      weekly_id = "W{{week}}-{{year}}",
       notes_subdir = "notes",
       
       -- Template settings

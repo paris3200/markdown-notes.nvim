@@ -194,7 +194,14 @@ Weekly notes help you plan and review your week at a higher level. They use ISO 
 <leader>nWn  →  Opens next week's note
 ```
 
-Weekly notes are created with the format `W{week}-{year}-Weekly-Review.md` and automatically apply your `Weekly.md` template if available. The plugin uses ISO week numbers where:
+Weekly notes are created as `W{week}-{year}-Weekly-Review.md` by default and automatically apply your `Weekly.md` template if available. Change the file name and `{{week_id}}` per workspace with `weekly_filename` and `weekly_id`, where `{{year}}` is the ISO year and `{{week}}` the zero-padded ISO week:
+
+```lua
+weekly_filename = "{{year}}-W{{week}}", -- 2026-W49.md
+weekly_id = "{{year}}-W{{week}}",       -- {{week_id}} -> 2026-W49
+```
+
+The plugin uses ISO week numbers where:
 - Weeks start on Monday
 - Week 1 is the week containing the first Thursday of the year
 
@@ -202,6 +209,7 @@ Weekly notes are created with the format `W{week}-{year}-Weekly-Review.md` and a
 1. Start each week with `<leader>nWw` to create your weekly planning note
 2. Review last week with `<leader>nWl` before planning the current week
 3. Use template variables like `{{week_number}}`, `{{week_year}}`, and `{{week_id}}` in your Weekly template
+4. Link neighboring weeks with `[[{{prev_week_file}}|{{prev_week_title}}]]` and `[[{{next_week_file}}|{{next_week_title}}]]`
 
 ### Creating and Managing Notes
 
@@ -472,7 +480,10 @@ Templates are markdown files with special `{{variable}}` syntax that gets substi
 | `{{tomorrow}}` | Tomorrow's date | `2025-01-16` |
 | `{{week_number}}` | ISO week number | `03` |
 | `{{week_year}}` | Year for the week | `2025` |
-| `{{week_id}}` | Week identifier | `W03-2025` |
+| `{{week_id}}` | Week identifier (`weekly_id`) | `W03-2025` |
+| `{{week_file}}` | Weekly note file name, no `.md` (weekly notes only) | `W03-2025-Weekly-Review` |
+| `{{prev_week_file}}` / `{{next_week_file}}` | Previous/next week's file name (weekly notes only) | `W02-2025-Weekly-Review` |
+| `{{prev_week_title}}` / `{{next_week_title}}` | Previous/next week's title (weekly notes only) | `Week 2, 2025` |
 | `{{full_date}}` | Full date format | `Wednesday, January 15, 2025` |
 | `{{year}}` | Current year | `2025` |
 | `{{month}}` | Current month name | `January` |
